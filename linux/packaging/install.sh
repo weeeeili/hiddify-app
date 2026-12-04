@@ -225,7 +225,7 @@ install_macos() {
   root xattr -dr com.apple.quarantine "$dest" 2>/dev/null || true
   # owned like an app dragged in from the disk image, so the in-app update can replace it
   root chown -R "$user:staff" "$dest"
-  # Launch Services learns the hiddify:// and other links the app opens
+  # Launch Services learns the cxjiasuqi:// and other links the app opens
   /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister \
     -f "$dest" >/dev/null 2>&1 || true
   say "Done. Hiddify is in Applications."
