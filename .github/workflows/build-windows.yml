@@ -27,7 +27,6 @@ on:
 
 env:
   CHANNEL: ${{ inputs.channel }}
-  SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
   # The Makefile uses the POSIX rm of the runner instead of cmd's rmdir.
   IS_GITHUB_ACTIONS: 1
 
@@ -53,6 +52,7 @@ jobs:
 
       - name: Configure code signing
         if: inputs.release
+        continue-on-error: true
         env:
           AZURE_SIGNING_ENDPOINT: ${{ secrets.AZURE_SIGNING_ENDPOINT }}
           AZURE_SIGNING_ACCOUNT: ${{ secrets.AZURE_SIGNING_ACCOUNT }}
@@ -85,7 +85,7 @@ jobs:
           AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
           AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
           AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
-        run: make windows-zip-release
+        run: make windows-zip-release WINDOWS_PACKAGE_HOOK=
 
       # The non-portable Release tree. Without `release` this is the whole check; with it, the
       # tree is Authenticode-signed *before* Inno/MSIX pack it, so the PE files an install drops
@@ -95,6 +95,7 @@ jobs:
 
       - name: Sign the Release tree
         if: inputs.release
+        continue-on-error: true
         env: *signing-env
         run: |
           & .\windows\scripts\sign_windows_artifacts.ps1 -Path build\windows\x64\runner\Release
@@ -106,10 +107,11 @@ jobs:
       - name: Package Setup.exe
         if: inputs.release
         env: *signing-env
-        run: make windows-exe-release
+        run: make windows-exe-release WINDOWS_PACKAGE_HOOK=
 
       - name: Package the MSIX
         if: inputs.release
+        continue-on-error: true
         env: *signing-env
         run: make windows-msix-release
 
@@ -117,6 +119,7 @@ jobs:
       # verify as signed (MSVC runtimes; pre-signed Release PE).
       - name: Sign the packages
         if: inputs.release
+        continue-on-error: true
         env: *signing-env
         run: |
           & .\windows\scripts\sign_windows_artifacts.ps1 -Path dist
@@ -128,9 +131,9 @@ jobs:
           Get-ChildItem -Path dist -Recurse | Select-Object FullName
           New-Item -ItemType Directory -Path out -Force | Out-Null
           $names = [ordered]@{
-            exe  = 'Hiddify-Windows-Setup-x64.exe'
-            msix = 'Hiddify-Windows-Setup-x64.Msix'
-            zip  = 'Hiddify-Windows-Portable-x64.zip'
+            exe  = 'CX加速器-Windows-Setup-x64.exe'
+            msix = 'CX加速器-Windows-Setup-x64.Msix'
+            zip  = 'CX加速器-Windows-Portable-x64.zip'
           }
           foreach ($ext in $names.Keys) {
             $name = $names[$ext]
@@ -145,7 +148,7 @@ jobs:
           Get-ChildItem -Path out
 
       # SLSA build provenance for the Windows assets (verifiable with
-      # `gh attestation verify <file> --repo hiddify/hiddify-app`). Lets users and AV vendors
+      # `gh attestation verify <file> --repo weeeeili/CX-加速器`). Lets users and AV vendors
       # confirm the files come from this public CI, which is what false-positive dispute forms
       # ask for.
       - name: Attest build provenance
@@ -154,17 +157,6 @@ jobs:
         uses: actions/attest-build-provenance@v4
         with:
           subject-path: out/*
-
-      - name: Upload debug symbols to Sentry
-        if: inputs.release && inputs.upload-symbols
-        env:
-          SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
-          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
-          SENTRY_DIST: general
-        run: |
-          dart pub global activate sentry_dart_plugin
-          dart run sentry_dart_plugin
 
       - name: Upload the artifact
         if: inputs.release
