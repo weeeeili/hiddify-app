@@ -102,9 +102,9 @@ void main() {
           'Hiddify-Android-arm7.apk',
           'Hiddify-Android-x86_64.apk',
           'Hiddify-Android-universal.apk',
-          'Hiddify-Windows-Setup-x64.exe',
-          'Hiddify-Windows-Setup-x64.Msix',
-          'Hiddify-Windows-Portable-x64.zip',
+          'CX加速器-Windows-Setup-x64.exe',
+          'CX加速器-Windows-Setup-x64.Msix',
+          'CX加速器-Windows-Portable-x64.zip',
           'Hiddify-Linux-x64.AppImage',
           'Hiddify-Debian-x64.deb',
           'Hiddify-MacOS.dmg',
@@ -123,7 +123,7 @@ void main() {
     });
 
     test('each desktop install takes its own format, never a store build', () {
-      expect(asset(InstallKind.windowsSetup), 'Hiddify-Windows-Setup-x64.exe');
+      expect(asset(InstallKind.windowsSetup), 'CX加速器-Windows-Setup-x64.exe');
       expect(asset(InstallKind.linuxAppImage), 'Hiddify-Linux-x64.AppImage');
       expect(asset(InstallKind.linuxDeb), 'Hiddify-Debian-x64.deb');
       expect(asset(InstallKind.macOS), 'Hiddify-MacOS.dmg');
