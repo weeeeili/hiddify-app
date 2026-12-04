@@ -47,7 +47,7 @@ class BottomSheetsNotifier extends _$BottomSheetsNotifier {
   }
 
   /// The host the deep link would actually fetch from, for the confirmation
-  /// message. [url] is the deep link itself (`hiddify://import/?url=...`), so
+  /// message. [url] is the deep link itself (`cxjiasuqi://import/?url=...`), so
   /// its own host is always `import` — unwrap it to the subscription link first.
   String _deepLinkHost(String url) {
     final target = LinkParser.parse(url)?.url ?? url;
