@@ -32,7 +32,7 @@ startup_notify: true
 # app_links setup for Linux
 # https://github.com/llfbandit/app_links/blob/master/doc/README_linux.md
 supported_mime_type:
-  - x-scheme-handler/hiddify
+  - x-scheme-handler/cxjiasuqi
   - x-scheme-handler/v2ray
   - x-scheme-handler/v2rayn
   - x-scheme-handler/v2rayng
