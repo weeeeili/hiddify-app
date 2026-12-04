@@ -64,7 +64,7 @@ class AppImageCliTest(unittest.TestCase):
         self.assertEqual(self.launch("HiddifyCli", "version", exit_code=23)["args"], ["version"])
 
     def test_gui_still_receives_links_and_filters_desktop_placeholders(self):
-        link = "hiddify://import/https://example.invalid/profile#name with spaces"
+        link = "cxjiasuqi://import/https://example.invalid/profile#name with spaces"
         self.assertEqual(self.launch("%u", link, "%U", "%f", "%F"),
                          {"program": "hiddify", "args": [link]})
 

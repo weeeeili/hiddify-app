@@ -85,7 +85,7 @@ class AppImageLinksTest(unittest.TestCase):
 
     def test_url_and_quoted_executable_path_round_trip(self):
         image = self.integrate('Hiddify with spaces \\"$`%u.AppImage')
-        uri = "hiddify://import/https://example.invalid/profile#name%20with%20spaces"
+        uri = "cxjiasuqi://import/https://example.invalid/profile#name%20with%20spaces"
         result = subprocess.run(["gio", "launch", str(self.desktop), uri],
                                 env=self.env, capture_output=True, text=True, timeout=10)
         self.assertEqual(result.returncode, 0, result.stderr)
