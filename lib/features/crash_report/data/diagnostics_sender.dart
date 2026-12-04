@@ -27,8 +27,10 @@ class DiagnosticsSender {
 
   final AppInfoEntity? Function() _appInfo;
 
-  /// Whether a build can upload at all: one without a DSN (a debug or a local build) cannot.
-  static bool get available => Environment.sentryDSN.isNotEmpty;
+  /// Whether a build can upload at all: disabled for CX 加速器, which has no
+  /// Sentry project of its own, so the report dialog never offers the upload
+  /// and nothing is ever sent to Hiddify's Sentry.
+  static bool get available => false;
 
   /// Sentry's own limit for one attachment; a larger one is left out of the event without a word,
   /// so such a report is not sent at all and the user is pointed at email or Telegram instead.
@@ -119,7 +121,7 @@ class DiagnosticsSender {
     return SentryOptions(dsn: Environment.sentryDSN)
       ..serverName = ""
       ..sendClientReports = false
-      ..release = info == null ? null : 'hiddify@${info.version}+${info.buildNumber}'
+      ..release = info == null ? null : 'cxjiasuqi@${info.version}+${info.buildNumber}'
       ..dist = info?.buildNumber;
   }
 }
