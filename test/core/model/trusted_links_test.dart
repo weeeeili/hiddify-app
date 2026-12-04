@@ -2,44 +2,44 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hiddify/core/model/trusted_links.dart';
 
 void main() {
-  // Seed under test: hiddify.com, github.com/hiddify, t.me/hiddify
+  // Seed under test: github.com/weeeeili, t.me/cxjiasuqi
 
   group("TrustedLinks.isTrusted - trusted (exact match, normalized)", () {
     test("exact telegram handle", () {
-      expect(TrustedLinks.isTrusted("https://t.me/hiddify"), isTrue);
+      expect(TrustedLinks.isTrusted("https://t.me/cxjiasuqi"), isTrue);
     });
 
     test("trailing slash is ignored", () {
-      expect(TrustedLinks.isTrusted("https://t.me/hiddify/"), isTrue);
+      expect(TrustedLinks.isTrusted("https://t.me/cxjiasuqi/"), isTrue);
     });
 
     test("scheme is ignored (http)", () {
-      expect(TrustedLinks.isTrusted("http://t.me/hiddify"), isTrue);
+      expect(TrustedLinks.isTrusted("http://t.me/cxjiasuqi"), isTrue);
     });
 
     test("no scheme", () {
-      expect(TrustedLinks.isTrusted("t.me/hiddify"), isTrue);
+      expect(TrustedLinks.isTrusted("t.me/cxjiasuqi"), isTrue);
     });
 
     test("www prefix is stripped", () {
-      expect(TrustedLinks.isTrusted("https://www.hiddify.com"), isTrue);
+      expect(TrustedLinks.isTrusted("https://www.t.me/cxjiasuqi"), isTrue);
     });
 
     test("host is case-insensitive", () {
-      expect(TrustedLinks.isTrusted("https://HIDDIFY.COM"), isTrue);
+      expect(TrustedLinks.isTrusted("https://T.ME/cxjiasuqi"), isTrue);
     });
 
     test("fragment is ignored", () {
-      expect(TrustedLinks.isTrusted("https://t.me/hiddify#hiddify"), isTrue);
+      expect(TrustedLinks.isTrusted("https://t.me/cxjiasuqi#cxjiasuqi"), isTrue);
     });
 
-    test("domain root with and without trailing slash", () {
-      expect(TrustedLinks.isTrusted("https://hiddify.com"), isTrue);
-      expect(TrustedLinks.isTrusted("https://hiddify.com/"), isTrue);
+    test("org path with and without trailing slash", () {
+      expect(TrustedLinks.isTrusted("https://github.com/weeeeili"), isTrue);
+      expect(TrustedLinks.isTrusted("https://github.com/weeeeili/"), isTrue);
     });
 
     test("github org", () {
-      expect(TrustedLinks.isTrusted("https://github.com/hiddify"), isTrue);
+      expect(TrustedLinks.isTrusted("https://github.com/weeeeili"), isTrue);
     });
   });
 
