@@ -4,7 +4,10 @@ project(cxaccelerator LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "CX加速器")
+# NOTE (CX): keep this ASCII. CMake rejects a non-ASCII target name, so the
+# display name stays "CX 加速器" (window title, installer, MSIX) while the
+# executable itself is CXAccelerator.exe.
+set(BINARY_NAME "CXAccelerator")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.
