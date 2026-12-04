@@ -16,7 +16,9 @@ void main() {
       os: 'Android 16',
     );
     final query = url.queryParameters;
-    expect(url.path, '/weeeeili/CX-加速器/issues/new');
+    // Uri percent-encodes non-ASCII path segments, so the Chinese repo name
+    // comes back encoded; it still points at the same GitHub issue page.
+    expect(url.path, '/weeeeili/CX-%E5%8A%A0%E9%80%9F%E5%99%A8/issues/new');
     expect(query['template'], 'bug_report.yaml');
     expect(query['title'], '[Crash]: panic: runtime error: index out of range [3] with length 3');
     expect(query['problem'], 'CX 加速器 crashed: ${crash.headline}');
