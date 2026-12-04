@@ -1,3 +1,22 @@
+# CX 加速器
+
+> **CX 加速器** 是基于 [Hiddify App](https://github.com/hiddify/hiddify-app) 的品牌定制版 Windows 客户端，遵循 GPLv3，源码公开。本仓库是 Hiddify App 的 fork，LICENSE、版权声明和致谢均予保留（见 [LICENSE.md](LICENSE.md)）。
+>
+> This is a branded Windows-only fork of Hiddify App, licensed under GPLv3. See [LICENSE.md](LICENSE.md).
+
+## 使用方法（订阅来自 XRPanel）
+
+1. 在 XRPanel 面板里复制你的订阅链接。
+2. 打开 CX 加速器 → Profiles（配置文件）→ 点 `+` → 粘贴订阅链接导入。
+3. 回到首页，点中间的大按钮连接。节点增减、换线都在 XRPanel 里改，改完在 APP 里点更新订阅即可，不用重新导入。
+4. 目前只提供 Windows 版（安装包见 Releases：`CX加速器-Windows-Setup-x64.exe`，另有免安装压缩包 `CX加速器-Windows-Portable-x64.zip`）。安装包未做代码签名，Windows 首次运行出现 SmartScreen 提示时点“仍要运行”即可。
+
+## 构建
+
+Windows 安装包由本仓库的 GitHub Actions（`Build Windows`）构建：推送 `vX.Y.Z` 格式的 tag 触发 Release 流程，未签名（本 fork 没有代码签名证书），MSIX 不出包。
+
+---
+
 <div dir="ltr" align=center>
 
 [**فارسی 🇮🇷**](README_fa.md) / [**Русский 🇷🇺**](README_ru.md) / [**简体中文 🇨🇳**](README_cn.md) / [**日本語 🇯🇵**](README_ja.md) / [**Português-BR 🇧🇷**](README_br.md)
