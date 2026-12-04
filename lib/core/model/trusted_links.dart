@@ -3,8 +3,8 @@
 /// a light confirmation for trusted links, or a serious anti-impersonation
 /// warning (with a countdown) for everything else.
 ///
-/// Why: scammers publish look-alike channels/sites (e.g. `t.me/Hiddiify` vs the
-/// real `t.me/hiddify`) inside fake subscriptions to steal donations. Only links
+/// Why: scammers publish look-alike channels/sites (e.g. `t.me/cxjiasuqi1` vs the
+/// real `t.me/cxjiasuqi`) inside fake subscriptions to steal donations. Only links
 /// that exactly match an entry here are treated as trusted.
 ///
 /// The list is managed by the project manager. It is static for now and may
@@ -17,11 +17,11 @@
 /// - a trailing `/` and any `#fragment` are removed,
 /// - the path and query are compared exactly (case-sensitive).
 ///
-/// So `t.me/hiddify` matches `https://t.me/hiddify/` and `https://www.t.me/hiddify`,
-/// but NOT `t.me/hiddify/123`, `t.me/hiddify?x=1`, or the look-alike `t.me/Hiddiify`.
+/// So `t.me/cxjiasuqi` matches `https://t.me/cxjiasuqi/` and `https://www.t.me/cxjiasuqi`,
+/// but NOT `t.me/cxjiasuqi/123`, `t.me/cxjiasuqi?x=1`, or the look-alike `t.me/cxjiasuqi1`.
 abstract class TrustedLinks {
-  /// TODO(pm): test seed — Hiddify only. Complete later (e.g. MahsaNET, IRCF, …).
-  static const List<String> entries = ['hiddify.com', 'github.com/hiddify', 't.me/hiddify'];
+  /// TODO(pm): test seed — CX only. Complete later.
+  static const List<String> entries = ['github.com/weeeeili', 't.me/cxjiasuqi'];
 
   static final Set<String> _normalizedEntries = entries.map(_normalize).whereType<String>().toSet();
 
@@ -35,7 +35,7 @@ abstract class TrustedLinks {
   static String? _normalize(String url) {
     var raw = url.trim();
     if (raw.isEmpty) return null;
-    // Allow entries/links written without a scheme, e.g. `t.me/hiddify`.
+    // Allow entries/links written without a scheme, e.g. `t.me/cxjiasuqi`.
     if (!raw.contains('://')) raw = 'https://$raw';
     final uri = Uri.tryParse(raw);
     if (uri == null || uri.host.isEmpty) return null;

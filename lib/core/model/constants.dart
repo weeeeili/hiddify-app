@@ -3,25 +3,24 @@ import 'package:flutter/services.dart';
 import 'package:hiddify/utils/utils.dart';
 
 abstract class Constants {
-  static const appName = "Hiddify";
-  static const githubUrl = "https://github.com/hiddify/hiddify-next";
-  static const licenseUrl = "https://github.com/hiddify/hiddify-next?tab=License-1-ov-file#readme";
-  static const githubReleasesApiUrl = "https://api.github.com/repos/hiddify/hiddify-app/releases";
-  static const githubLatestReleaseUrl = "https://github.com/hiddify/hiddify-app/releases/latest";
-  static const telegramChannelUrl = "https://t.me/hiddify";
-  static const telegramChannelHandle = "@hiddify";
+  static const appName = "CX 加速器";
+  static const githubUrl = "https://github.com/weeeeili/CX-加速器";
+  static const licenseUrl = "https://github.com/weeeeili/CX-加速器?tab=License-1-ov-file#readme";
+  static const githubReleasesApiUrl = "https://api.github.com/repos/weeeeili/CX-加速器/releases";
+  static const githubLatestReleaseUrl = "https://github.com/weeeeili/CX-加速器/releases/latest";
+  // Placeholder contact points, to be replaced with the real CX ones later.
+  static const telegramChannelUrl = "https://t.me/cxjiasuqi";
+  static const telegramChannelHandle = "@cxjiasuqi";
 
   /// Opens the channel in the Telegram app; [telegramChannelUrl] when the app is not there.
-  static const telegramChannelAppUrl = "tg://resolve?domain=hiddify";
-  static const bugReportEmail = "bug@hiddify.com";
+  static const telegramChannelAppUrl = "tg://resolve?domain=cxjiasuqi";
+  static const bugReportEmail = "support@cxjiasuqi.com";
 
   /// The bot that turns a report into an issue; the app starts it with the device's details
-  /// (telegram_report_link.dart).
-  static const bugReportTelegramBot = "hiddify_issues_bot";
+  /// (telegram_report_link.dart). Placeholder: no CX bot exists yet.
+  static const bugReportTelegramBot = "cxjiasuqi_issues_bot";
   static const bugReportTelegramName = "@$bugReportTelegramBot";
-  static const bugReportGithubIssueUrl = "https://github.com/hiddify/hiddify-app/issues/new";
-  static const privacyPolicyUrl = "https://hiddify.com/privacy-policy/";
-  static const termsAndConditionsUrl = "https://hiddify.com/terms/";
+  static const bugReportGithubIssueUrl = "https://github.com/weeeeili/CX-加速器/issues/new";
   static const cfWarpPrivacyPolicy = "https://www.cloudflare.com/application/privacypolicy/";
   static const cfWarpTermsOfService = "https://www.cloudflare.com/application/terms/";
 }
@@ -95,13 +94,9 @@ abstract class ProfileTileConst {
 
 abstract class IntroConst {
   static const maxwidth = 620;
-  static const termsAndConditionsKey = 'terms-and-conditions';
-  static const privacyPolicyKey = 'privacy-policy';
   static const githubKey = 'github';
   static const licenseKey = 'license';
   static const url = <String, String>{
-    IntroConst.termsAndConditionsKey: Constants.termsAndConditionsUrl,
-    IntroConst.privacyPolicyKey: Constants.privacyPolicyUrl,
     IntroConst.githubKey: Constants.githubUrl,
     IntroConst.licenseKey: Constants.licenseUrl,
   };
