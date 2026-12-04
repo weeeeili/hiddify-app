@@ -94,7 +94,7 @@ BEGIN
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "cxaccelerator" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2023 Hiddify.com. All rights reserved." "\0"
-            VALUE "OriginalFilename", "CX加速器.exe" "\0"
+            VALUE "OriginalFilename", "CXAccelerator.exe" "\0"
             VALUE "ProductName", "CX 加速器" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
